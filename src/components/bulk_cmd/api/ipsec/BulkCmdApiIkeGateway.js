@@ -1,0 +1,126 @@
+import { api } from '../../../../api/Axios';
+import * as CstDef from '../../../../commons/CstDef';
+
+const API_URL = '/api/v1/spn_crypto/ike_gateway_profile';
+
+export async function showIkeGwAll() {
+  let ret = {
+    result: CstDef.BULK_PROC_FAIL,
+    msg: '',
+    data: null,
+    id: null,
+  };
+  try {
+    const response = await api.get(API_URL + '/list');
+    if (response.data) {
+      console.log(response.data);
+      ret.result = CstDef.BULK_PROC_SUCCESS;
+      ret.data = response.data['message'];
+      return ret;
+    } else {
+      return ret;
+    }
+  } catch (error) {
+    console.log(error);
+    console.log(error.response);
+    ret.msg = error.response.data;
+    return ret;
+  }
+}
+
+export async function createIkeGw(info) {
+  console.log(info);
+  let ret = {
+    result: CstDef.BULK_PROC_FAIL,
+    msg: '',
+  };
+  try {
+    const response = await api.post(API_URL, info.data);
+    if (response.data) {
+      // console.log(response.data);
+      ret.result = CstDef.BULK_PROC_SUCCESS;
+      return ret;
+    } else {
+      return ret;
+    }
+  } catch (error) {
+    console.log(error);
+    console.log(error.response);
+    ret.msg = error.response.data;
+    return ret;
+  }
+}
+
+export async function deleteIkeGw(info) {
+  console.log(info);
+  let ret = {
+    result: CstDef.BULK_PROC_FAIL,
+    msg: '',
+  };
+  try {
+    const response = await api.delete(
+      API_URL + '/id/' + String(info.profile_id)
+    );
+    if (response.data) {
+      // console.log(response.data);
+      ret.result = CstDef.BULK_PROC_SUCCESS;
+      return ret;
+    } else {
+      return ret;
+    }
+  } catch (error) {
+    console.log(error);
+    ret.msg = error.response.data;
+    return ret;
+  }
+}
+
+export async function modifyIkeGw(info) {
+  console.log(info);
+  let ret = {
+    result: CstDef.BULK_PROC_FAIL,
+    msg: '',
+  };
+  try {
+    const response = await api.put(
+      API_URL + '/id/' + String(info.profile_id),
+      info.data
+    );
+    if (response.data) {
+      // console.log(response.data);
+      ret.result = CstDef.BULK_PROC_SUCCESS;
+      return ret;
+    } else {
+      return ret;
+    }
+  } catch (error) {
+    console.log(error);
+    console.log(error.response);
+    ret.msg = error.response.data;
+    return ret;
+  }
+}
+
+export async function copyIkeGw(info) {
+  console.log(info);
+  let ret = {
+    result: CstDef.BULK_PROC_FAIL,
+    msg: '',
+  };
+  try {
+    const response = await api.post(
+      API_URL + '/copy/' + String(info.profile_id)+'/name/'+ String(info.profile_name)
+    );
+    if (response.data) {
+      // console.log(response.data);
+      ret.result = CstDef.BULK_PROC_SUCCESS;
+      return ret;
+    } else {
+      console.log('failed to set data');
+      return ret;
+    }
+  } catch (error) {
+    console.log(error);
+    return ret;
+  }
+}
